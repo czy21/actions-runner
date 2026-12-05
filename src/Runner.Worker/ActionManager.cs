@@ -1643,6 +1643,12 @@ namespace GitHub.Runner.Worker
 
         private async Task DownloadRepositoryArchive(IExecutionContext executionContext, string downloadUrl, string downloadAuthToken, string archiveFile)
         {
+            var actionArchiveMirror = Environment.GetEnvironmentVariable(Constants.Variables.Agent.ActionArchiveMirror);
+            if (!string.IsNullOrEmpty(actionArchiveMirror))
+            {
+                downloadUrl = downloadUrl.Replace("https://codeload.github.com/actions", actionArchiveMirror);
+                downloadAuthToken = null;
+            }
             Trace.Info($"Save archive '{downloadUrl}' into {archiveFile}.");
             int retryCount = 0;
 
